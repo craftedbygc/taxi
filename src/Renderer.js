@@ -48,8 +48,11 @@ export default class Renderer {
 
 	createDom() {
 		if (!this._DOM) {
+			// Not innerHTML on a detached div: Chrome would never start its <video autoplay> once added to the page
+			const template = document.createElement('template')
+			template.innerHTML = this._contentString
 			this._DOM = document.createElement('div')
-			this._DOM.innerHTML = this._contentString
+			this._DOM.appendChild(document.importNode(template.content.firstElementChild, true))
 		}
 	}
 

@@ -79,7 +79,10 @@ var s = class {
 		document.title = this.title, this.wrapper.appendChild(this._DOM.firstElementChild), this.content = this.wrapper.lastElementChild, this._DOM = null;
 	}
 	createDom() {
-		this._DOM || (this._DOM = document.createElement("div"), this._DOM.innerHTML = this._contentString);
+		if (!this._DOM) {
+			let e = document.createElement("template");
+			e.innerHTML = this._contentString, this._DOM = document.createElement("div"), this._DOM.appendChild(document.importNode(e.content.firstElementChild, !0));
+		}
 	}
 	remove() {
 		this.content.remove();
